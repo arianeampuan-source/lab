@@ -1,0 +1,180 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love ❤️</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Heart Cursor -->
+  <div id="cursor-heart"></div>
+
+  <!-- Music Player -->
+  <div class="music-player">
+    <img src="photo1.jpg">
+
+    <div class="song-info">
+      <h3>Our Song ❤️</h3>
+      <p>Forever With You</p>
+    </div>
+
+    <button id="playBtn">
+      <i class="fa-solid fa-play"></i>
+    </button>
+
+    <audio id="song">
+      <source src="music.mp3" type="audio/mp3">
+    </audio>
+  </div>
+
+  <!-- Main Card -->
+  <div class="container">
+
+    <h1 class="typing"></h1>
+
+    <p class="subtitle">
+      Every moment with you is my favorite memory 💖
+    </p>
+
+    <!-- Countdown -->
+    <div class="countdown">
+      <h2>Together Since ❤️</h2>
+      <p id="timer"></p>
+    </div>
+
+    <!-- Polaroid Gallery -->
+    <div class="gallery">
+
+      <div class="polaroid rotate1">
+        <img src="photo1.jpg">
+        <span>My Favorite Smile 🌸</span>
+      </div>
+
+      <div class="polaroid rotate2">
+        <img src="photo2.jpg">
+        <span>Us 💕</span>
+      </div>
+
+      <div class="polaroid rotate3">
+        <img src="photo3.jpg">
+        <span>Pretty Baby ❤️</span>
+      </div>
+
+    </div>
+
+    <!-- Love Letter -->
+    <div class="letter">
+      <button onclick="openLetter()">💌 Open Love Letter</button>
+
+      <div id="letterContent">
+        You are the best part of my life.
+        Thank you for loving me and staying with me.
+        I love you endlessly ❤️
+      </div>
+    </div>
+
+    <!-- Open When -->
+    <div class="open-when">
+
+      <div class="box" onclick="showBox(this)">
+        Open When You're Sad 💔
+        <p>You are stronger than you think, and I’ll always be here for you ❤️</p>
+      </div>
+
+      <div class="box" onclick="showBox(this)">
+        Open When You Miss Me 🥺
+        <p>No matter how far we are, my heart is always with you 💖</p>
+      </div>
+
+      <div class="box" onclick="showBox(this)">
+        Open When You Need Love 🌹
+        <p>You are the most precious person in my life ❤️</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* Music Player */
+    const song = document.getElementById("song");
+    const playBtn = document.getElementById("playBtn");
+
+    playBtn.onclick = () => {
+      if(song.paused){
+        song.play();
+        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      } else {
+        song.pause();
+        playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+      }
+    };
+
+    /* Typing Effect */
+    const text = "Hi Love ❤️";
+    let index = 0;
+
+    function type(){
+      if(index < text.length){
+        document.querySelector(".typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(type, 120);
+      }
+    }
+
+    type();
+
+    /* Countdown */
+    const startDate = new Date("2025-01-01");
+
+    function updateTimer(){
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+      document.getElementById("timer").innerHTML =
+      days + " days together 💖";
+    }
+
+    setInterval(updateTimer,1000);
+
+    /* Love Letter */
+    function openLetter(){
+      document.getElementById("letterContent").classList.toggle("show");
+    }
+
+    /* Open When Boxes */
+    function showBox(box){
+      box.classList.toggle("open");
+    }
+
+    /* Heart Cursor */
+    document.addEventListener("mousemove", function(e){
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.style.left = e.pageX + "px";
+      heart.style.top = e.pageY + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 1000);
+    });
+
+  </script>
+
+</body>
+</html>

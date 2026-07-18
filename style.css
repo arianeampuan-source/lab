@@ -1,0 +1,225 @@
+/* style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e1e2f,#ff4d88);
+  min-height:100vh;
+  color:white;
+  overflow-x:hidden;
+  padding:20px;
+}
+
+/* Music Player */
+.music-player{
+  width:350px;
+  margin:auto;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.music-player img{
+  width:70px;
+  height:70px;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+.song-info{
+  flex:1;
+}
+
+.music-player button{
+  width:50px;
+  height:50px;
+  border:none;
+  border-radius:50%;
+  background:#ff4d88;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Container */
+.container{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.typing{
+  font-size:50px;
+  margin-bottom:15px;
+}
+
+.subtitle{
+  margin-bottom:30px;
+  color:#eee;
+}
+
+/* Countdown */
+.countdown{
+  margin-bottom:40px;
+}
+
+#timer{
+  font-size:25px;
+  margin-top:10px;
+}
+
+/* Polaroid */
+.gallery{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-bottom:40px;
+}
+
+.polaroid{
+  background:white;
+  color:black;
+  width:220px;
+  padding:10px 10px 20px;
+  border-radius:10px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  transition:0.4s;
+}
+
+.polaroid:hover{
+  transform:scale(1.05);
+}
+
+.polaroid img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+.polaroid span{
+  display:block;
+  margin-top:10px;
+  font-weight:600;
+}
+
+.rotate1{
+  transform:rotate(-5deg);
+}
+
+.rotate2{
+  transform:rotate(4deg);
+}
+
+.rotate3{
+  transform:rotate(-3deg);
+}
+
+/* Letter */
+.letter{
+  margin-bottom:40px;
+}
+
+.letter button{
+  padding:15px 25px;
+  border:none;
+  border-radius:15px;
+  background:#fff;
+  color:#ff4d88;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#letterContent{
+  display:none;
+  margin-top:20px;
+  background:rgba(255,255,255,0.15);
+  padding:20px;
+  border-radius:15px;
+}
+
+#letterContent.show{
+  display:block;
+  animation:fade 1s ease;
+}
+
+/* Open When */
+.open-when{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.box{
+  width:250px;
+  background:rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.box:hover{
+  transform:translateY(-5px);
+}
+
+.box p{
+  display:none;
+  margin-top:15px;
+}
+
+.box.open p{
+  display:block;
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  color:#ffb6d9;
+  font-size:20px;
+  pointer-events:none;
+  animation:heartFloat 1s linear forwards;
+}
+
+.heart::before{
+  content:"❤";
+}
+
+@keyframes heartFloat{
+  0%{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  100%{
+    opacity:0;
+    transform:translateY(-30px);
+  }
+}
+
+/* Fade */
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
